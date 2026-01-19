@@ -1,0 +1,119 @@
+# gpters 20기 - Claude Code 입문 템플릿
+
+**목표**: 4주 만에 자동화 사례 3개 이상 완성
+
+---
+
+## 🎯 빠른 시작
+
+**지금 바로 시작하세요:**
+
+```bash
+/setup-workspace
+```
+
+이 명령어가 자동으로 당신의 프로필을 [`CLAUDE.md`](CLAUDE.md)에 저장하고, 첫 자동화를 시작하게 됩니다!
+
+---
+
+## 👋 이 프로젝트는?
+
+이 프로젝트는 **비개발자 프리랜서**도 쉽게 따라할 수 있도록 설계된 Claude Code 학습 템플릿입니다.
+
+4주 동안:
+- ✅ 당신의 반복 일을 명확히 하고
+- ✅ Claude가 자동으로 설계 + 구현하고
+- ✅ 실제로 작동하는 자동화 도구를 갖게 됩니다!
+
+---
+
+## 📚 폴더 구조
+
+```
+.claude/                          ← Claude Code 설정 (자동화의 핵심!)
+├── commands/                     (사용자가 호출하는 명령어)
+│   ├── setup-workspace.md        (/setup-workspace - 초기 설정)
+│   ├── clarify.md                (/clarify - 요구사항 명확화)
+│   ├── think-partner.md          (/think-partner - 목표 명확화)
+│   ├── ai-case-writer.md         (/ai-case-writer - 사례 글 작성)
+│   ├── devlog-writer.md          (/devlog-writer - 작업 기록)
+│   └── git-commit.md             (/git-commit - Git 커밋 자동화)
+│
+├── skills/                       (재사용 가능한 로직)
+│   ├── gpters-scraper/           (지피터스 게시물 수집)
+│   ├── hook-creator/             (Claude Code Hook 생성)
+│   ├── skill-creator/            (Skill 생성 가이드)
+│   ├── slash-command-creator/    (슬래시 명령어 생성)
+│   ├── subagent-creator/         (Sub-Agent 생성)
+│   └── youtube-collector/        (유튜브 자막 수집)
+│
+├── agents/                       (특화된 Sub-Agents)
+│   ├── ax-case-finder.md         (AX 사례 검색)
+│   ├── code-simplifier.md        (코드 간소화)
+│   └── markdown-optimizer.md     (문서 토큰 최적화)
+│
+└── reference/                    (상세 참고 자료)
+    ├── clarify/                  (요구사항 명확화 가이드)
+    ├── think-partner/            (목표 명확화 가이드)
+    └── ai-case-writer/           (AI 사례 글 작성 가이드)
+
+docs/                             ← 문서 및 학습 자료
+├── wiki/                         (설치, Git, Python 가이드)
+│   ├── bash-terminal-guide.md    (터미널 가이드)
+│   ├── git-setup-and-usage.md    (Git 사용법)
+│   ├── python-setup-guide.md     (Python 설치)
+│   ├── hooks.md                  (Claude Code Hooks)
+│   ├── skills-simplification-guide.md  (Skill 생성법)
+│   ├── token-optimization-*.md   (토큰 최적화 가이드)
+│   └── claude-code-change-log.md (변경사항 기록)
+│
+├── prompts/                      (프롬프트 템플릿)
+├── plan/                         (프로젝트 계획)
+├── gpters_aicase_ax/             (사업 아이디어 사례)
+├── gpters_editor_soyeon/         (에디터 사례)
+└── _devlog/                      (작업 기록)
+
+CLAUDE.md                         ← 📍 프로젝트 대시보드 (여기서 시작!)
+```
+
+**필요할 때 찾아보세요 (Lazy Load):**
+- 설치 문제? → `docs/wiki/python-setup-guide.md`
+- 깃 사용법? → `docs/wiki/git-setup-and-usage.md`
+- Skill 만드는 법? → `docs/wiki/skills-simplification-guide.md`
+- 토큰 최적화? → `docs/wiki/token-optimization-*.md`
+
+---
+
+## 🚀 워크플로우
+
+1. `/setup-workspace` → 당신의 정보 수집
+2. `/clarify "반복 업무"` → 자동화 방안 제시
+3. 설계 + 구현 → Claude와 협력
+4. `/git-commit` → 저장
+5. **반복 (3회)** → 4주 목표 달성
+
+---
+
+## 📅 주차별 과제
+
+| 주차 | 과제 | 결과물 |
+|------|------|--------|
+| **W1** | `/clarify`로 첫 번째 반복 일 명확화 → `/ai-case-writer`로 사례글 작성 | 자동화 요구사항 + 사례글 |
+| **W2** | Clarify 문서 바탕으로 Plan Mode 진행 → 구현 후기 사례글 작성 | 첫 번째 자동화 완성 + 사례글 |
+| **W3** | 두 번째 반복 업무로 Skill & Sub-Agent 설계 → 후기 및 사례글 작성 | 두 번째 자동화 완성 + 사례글 |
+| **W4** | 세 번째 자동화 완성 → 4주간 여정의 워크플로우 발표 및 정리 | 세 번째 자동화 + 최종 발표 |
+
+---
+
+## 🆘 막혔을 때
+
+| 상황 | 찾아보기 |
+|------|---------|
+| 설치 오류 | `docs/wiki/python-setup-guide.md` 참고 |
+| 깃 사용 문제 | `docs/wiki/git-setup-and-usage.md` 참고 |
+| Plan Mode 진행 중 | Claude에게 직접 물어보기 |
+| Skill/Sub-Agent 만들기 | `docs/wiki/skills-simplification-guide.md` 참고 |
+
+---
+
+🤖 **Claude와 함께 시작하세요!**

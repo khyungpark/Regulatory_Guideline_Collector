@@ -1,0 +1,66 @@
+# 규제 문서 분류 카테고리
+
+categories:
+  - id: clinical_trials
+    name: "임상시험 관련"
+    name_en: "Clinical Trials"
+    description: "임상시험 설계, 수행, 보고 관련 가이드라인"
+    keywords:
+      - "clinical trial"
+      - "phase 1"
+      - "phase 2"
+      - "phase 3"
+      - "patient enrollment"
+      - "informed consent"
+      - "clinical study"
+      - "IND"
+      - "investigational new drug"
+
+  - id: non_clinical
+    name: "비임상시험 관련"
+    name_en: "Non-Clinical / Preclinical"
+    description: "비임상시험, 동물실험, 약리/독성 관련 가이드라인"
+    keywords:
+      - "preclinical"
+      - "animal study"
+      - "toxicology"
+      - "pharmacology"
+      - "in vivo"
+      - "biodistribution"
+      - "tumorigenicity"
+
+  - id: cmc_quality
+    name: "품질관리 (CMC)"
+    name_en: "Chemistry, Manufacturing, and Controls (CMC)"
+    description: "제조, 품질관리, GMP 관련 가이드라인"
+    keywords:
+      - "CMC"
+      - "manufacturing"
+      - "quality control"
+      - "GMP"
+      - "potency"
+      - "characterization"
+      - "identity"
+      - "purity"
+      - "stability"
+      - "process validation"
+
+  - id: safety_efficacy
+    name: "안전성/유효성"
+    name_en: "Safety and Efficacy"
+    description: "안전성 평가, 유효성 평가, 부작용 관련 가이드라인"
+    keywords:
+      - "safety"
+      - "efficacy"
+      - "adverse events"
+      - "pharmacovigilance"
+      - "risk management"
+      - "benefit-risk"
+      - "post-market"
+      - "surveillance"
+
+  - id: other
+    name: "기타"
+    name_en: "Other"
+    description: "기타 규제 관련 가이드라인"
+    keywords: []

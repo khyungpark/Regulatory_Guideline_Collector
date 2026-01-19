@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPTers ALGORI - LMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Header */
+        .header {
+            background-color: white;
+            padding: 12px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .logo {
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .search-text {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            height: calc(100vh - 49px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 200px;
+            background-color: white;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px 0;
+        }
+
+        .sidebar-item {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-item.active {
+            background-color: #fff3e0;
+            color: #ff6b35;
+            border-left: 3px solid #ff6b35;
+            padding-left: 21px;
+        }
+
+        .sidebar-item:active {
+            background-color: #f5f5f5;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 16px 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-title {
+            color: #1976d2;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .info-text {
+            color: #424242;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background-color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .filter-btn.active {
+            background-color: #ffd54f;
+            border-color: #ffd54f;
+            color: #000;
+            font-weight: 500;
+        }
+
+        .filter-btn:active {
+            transform: scale(0.98);
+        }
+
+        .total-count {
+            margin-left: auto;
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Course Grid */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .course-thumbnail {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            position: relative;
+            padding: 16px;
+            color: white;
+        }
+
+        .course-tag {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .course-thumbnail-title {
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .course-icon {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            width: 48px;
+            height: 48px;
+            background-color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .progress-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background-color: #4caf50;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .course-content {
+            padding: 16px;
+        }
+
+        .course-category {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .course-title {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .course-footer {
+            display: flex;
+            gap: 8px;
+        }
+
+        .course-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .course-btn-primary {
+            background-color: #ffd54f;
+            color: #000;
+        }
+
+        .course-btn-primary:active {
+            background-color: #ffc107;
+        }
+
+        .course-btn-secondary {
+            background-color: #f5f5f5;
+            color: #666;
+        }
+
+        .course-btn-secondary:active {
+            background-color: #e0e0e0;
+        }
+
+        .course-progress {
+            height: 4px;
+            background-color: #f0f0f0;
+            border-radius: 2px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .course-progress-bar {
+            height: 100%;
+            background-color: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">GPTers ALGORI</div>
+        <div class="search-text">🔍 검색 스타터</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-item">
+                <span class="icon">🏠</span>
+                <span>홈</span>
+            </div>
+            <div class="sidebar-item active">
+                <span class="icon">📚</span>
+                <span>전체 카테고리</span>
+            </div>
+            <div class="sidebar-item">
+                <span class="icon">🎓</span>
+                <span>내 강의실</span>
+            </div>
+            <div class="sidebar-item">
+                <span class="icon">❤️</span>
+                <span>위시리스트</span>
+            </div>
+            <div class="sidebar-item">
+                <span class="icon">🔔</span>
+                <span>알림</span>
+            </div>
+            <div class="sidebar-item">
+                <span class="icon">📖</span>
+                <span>학습</span>
+            </div>
+            <div class="sidebar-item">
+                <span class="icon">⚙️</span>
+                <span>설정</span>
+            </div>
+            <div class="divider"></div>
+            <div class="sidebar-item">
+                <span>로그아웃</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-title">전체 보기</div>
+
+            <!-- Info Box -->
+            <div class="info-box">
+                <div class="info-title">🎯 학습 현황</div>
+                <div class="info-text">
+                    현재 수강 중인 강의가 있습니다. 학습을 계속 진행하여<br>
+                    목표를 달성하세요! 오늘도 화이팅 💪
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterCourses('all')">학습중</button>
+                <button class="filter-btn" onclick="filterCourses('before')">수강 전</button>
+                <button class="filter-btn" onclick="filterCourses('complete')">수강 완료</button>
+                <button class="filter-btn" onclick="filterCourses('viewall')">전체 보기</button>
+                <div class="total-count">총 4 강의</div>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="course-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-thumbnail">
+                        <div class="progress-badge">진행중</div>
+                        <div class="course-tag">프롬프트</div>
+                        <div class="course-thumbnail-title">
+                            3시간 안에<br>
+                            CHATGPT 프롬프트로<br>
+                            업무 자동화 하기
+                        </div>
+                        <div class="course-icon">📝</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-category">프롬프트 기본과정(비기너)</div>
+                        <div class="course-progress">
+                            <div class="course-progress-bar" style="width: 30%"></div>
+                        </div>
+                        <div class="course-title">[3시간] 업무 자동화 프롬프트 완성</div>
+                        <div class="course-footer">
+                            <button class="course-btn course-btn-primary" onclick="continueLearning(1)">이어서 학습</button>
+                            <button class="course-btn course-btn-secondary" onclick="viewDetails(1)">상세 보기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-thumbnail">
+                        <div class="progress-badge">진행중</div>
+                        <div class="course-tag">파이썬</div>
+                        <div class="course-thumbnail-title">
+                            파이썬으로<br>
+                            업무 자동화 시작하기
+                        </div>
+                        <div class="course-icon">🐍</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-category">파이썬 기초과정(비기너)</div>
+                        <div class="course-progress">
+                            <div class="course-progress-bar" style="width: 15%"></div>
+                        </div>
+                        <div class="course-title">[4시간] 파이썬 자동화 시작하기</div>
+                        <div class="course-footer">
+                            <button class="course-btn course-btn-primary" onclick="continueLearning(2)">이어서 학습</button>
+                            <button class="course-btn course-btn-secondary" onclick="viewDetails(2)">상세 보기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-thumbnail">
+                        <div class="progress-badge">진행중</div>
+                        <div class="course-tag">데이터 분석</div>
+                        <div class="course-thumbnail-title">
+                            데이터 분석으로<br>
+                            비즈니스 인사이트 도출
+                        </div>
+                        <div class="course-icon">📊</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-category">데이터 분석과정</div>
+                        <div class="course-progress">
+                            <div class="course-progress-bar" style="width: 45%"></div>
+                        </div>
+                        <div class="course-title">[5시간] 실전 데이터 분석 마스터</div>
+                        <div class="course-footer">
+                            <button class="course-btn course-btn-primary" onclick="continueLearning(3)">이어서 학습</button>
+                            <button class="course-btn course-btn-secondary" onclick="viewDetails(3)">상세 보기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card">
+                    <div class="course-thumbnail">
+                        <div class="progress-badge">진행중</div>
+                        <div class="course-tag">웹 크롤링</div>
+                        <div class="course-thumbnail-title">
+                            웹 크롤링으로<br>
+                            데이터 수집 자동화
+                        </div>
+                        <div class="course-icon">🌐</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-category">웹 크롤링과정(심화)</div>
+                        <div class="course-progress">
+                            <div class="course-progress-bar" style="width: 60%"></div>
+                        </div>
+                        <div class="course-title">[6시간] 웹 크롤링 완벽 가이드</div>
+                        <div class="course-footer">
+                            <button class="course-btn course-btn-primary" onclick="continueLearning(4)">이어서 학습</button>
+                            <button class="course-btn course-btn-secondary" onclick="viewDetails(4)">상세 보기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        function filterCourses(type) {
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            console.log(`Filtering courses: ${type}`);
+            alert(`"${type}" 필터가 적용되었습니다.`);
+        }
+
+        // Continue learning
+        function continueLearning(courseId) {
+            console.log(`Continue learning course ${courseId}`);
+            alert(`강의 ${courseId}번 학습을 이어서 진행합니다.`);
+        }
+
+        // View details
+        function viewDetails(courseId) {
+            console.log(`View details for course ${courseId}`);
+            alert(`강의 ${courseId}번 상세 정보를 확인합니다.`);
+        }
+
+        // Sidebar navigation
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+
+                // Add active class to clicked item
+                this.classList.add('active');
+
+                console.log(`Navigate to: ${this.textContent.trim()}`);
+            });
+        });
+    </script>
+</body>
+</html>

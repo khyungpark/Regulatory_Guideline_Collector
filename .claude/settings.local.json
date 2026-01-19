@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "# Git operations (안전한 버전 관리)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+
+      "# 파일/디렉토리 관리",
+      "Bash(mkdir:*)",
+      "Bash(find:*)",
+      "Bash(tree:*)",
+
+      "# Python 환경 설정",
+      "Bash(python3:*)",
+      "Bash(python -m pip:*)",
+      "Bash(python3 -m pip:*)",
+      "Bash(pip show:*)",
+      "Bash(python -m py_compile:*)",
+      "Bash(where:*)",
+
+      "# 시스템 정보 조회",
+      "Bash(powershell:*)",
+      "Bash(wc:*)",
+
+      "# Claude Code 내장 기능",
+      "mcp__ide__executeCode",
+
+      "# Skill & Commands",
+      "Skill(skill-creator)",
+      "Skill(clarify)",
+      "Skill(subagent-creator)",
+
+      "# 웹 리소스 (신뢰할 수 있는 도메인만)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.reddit.com)",
+      "WebSearch"
+    ]
+  },
+  "spinnerTipsEnabled": false
+}

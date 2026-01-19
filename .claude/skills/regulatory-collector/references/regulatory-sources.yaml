@@ -1,0 +1,101 @@
+# 규제 기관 웹사이트 정보 및 스크래핑 설정
+
+agencies:
+  - id: fda
+    name: "FDA (USA)"
+    full_name: "U.S. Food and Drug Administration"
+    country: "USA"
+    language: "en"
+    base_url: "https://www.fda.gov"
+    search_url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents"
+    data_endpoint: "https://www.fda.gov/datatables-json/search-for-guidance.json"
+
+    # 검색 방식
+    search_method: "dynamic_table"  # DataTable AJAX 방식
+
+    # 필터 옵션
+    filters:
+      topic: "Cellular & Gene Therapy"
+
+    # CSS 셀렉터 (동적 로딩 후)
+    selectors:
+      search_table: "table.views-table"
+      search_input: "input[type='search']"
+      results_row: "tbody tr"
+      title: "td:nth-child(1) a"
+      link: "td:nth-child(1) a"
+      date: "td:nth-child(2)"
+      topic: "td:nth-child(3)"
+
+    # 대기 설정
+    wait_timeout: 10
+    scroll_delay: 2
+
+  - id: ema
+    name: "EMA (Europe)"
+    full_name: "European Medicines Agency"
+    country: "EU"
+    language: "en"
+    base_url: "https://www.ema.europa.eu"
+    search_url: "https://www.ema.europa.eu/en/search/search"
+
+    search_method: "form_search"
+
+    selectors:
+      search_box: "input[name='search_api_fulltext']"
+      submit_button: "button[type='submit']"
+      results_item: ".search-result"
+      title: ".ecl-link"
+      link: ".ecl-link"
+      date: ".search-result__meta"
+      summary: ".search-result__description"
+
+    wait_timeout: 10
+
+  - id: pmda
+    name: "PMDA (Japan)"
+    full_name: "Pharmaceuticals and Medical Devices Agency"
+    country: "Japan"
+    language: "en,ja"
+    base_url: "https://www.pmda.go.jp"
+    search_url: "https://www.pmda.go.jp/english/search.html"
+
+    search_method: "form_search"
+
+    selectors:
+      search_box: "input[name='q']"
+      submit_button: "input[type='submit']"
+      results_item: ".result-item"
+      title: "h3 a"
+      link: "h3 a"
+      summary: ".result-description"
+
+    wait_timeout: 10
+
+  - id: mfds
+    name: "MFDS (Korea)"
+    full_name: "Ministry of Food and Drug Safety"
+    country: "Korea"
+    language: "ko,en"
+    base_url: "https://www.mfds.go.kr"
+    search_url: "https://www.mfds.go.kr/eng/index.do"
+
+    search_method: "form_search"
+
+    selectors:
+      search_box: "input[name='searchKeyword']"
+      submit_button: "button.search-btn"
+      results_item: ".board-list-item"
+      title: ".title a"
+      link: ".title a"
+      date: ".date"
+      summary: ".summary"
+
+    wait_timeout: 10
+
+# 공통 설정
+common:
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  request_delay: 2  # 요청 간 대기 시간 (초)
+  max_retries: 3
+  timeout: 30
